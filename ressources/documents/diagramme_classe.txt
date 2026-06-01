@@ -1,0 +1,91 @@
+@startuml
+
+class Joueur {
+    int nb_meeples
+    int ordi
+    int score
+    Meeple* meeples[8]
+    Joueur* create_joueur(int nb_meeples, int ordi, int score)
+    void destroy_joueur(Joueur* j)
+}
+
+class Jeu {
+    ListeTuiles* plateau
+    ListeTuiles* pioche
+    Joueur** joueurs
+    int idx_joueur_actif
+    int nb_joueurs
+    Jeu* creer_jeu(int nb_joueurs, int nb_ordis, int seed)
+    void destroy_jeu(Jeu* j)
+    void passer_au_suivant(Jeu* j)
+    void piocher(Jeu* j)
+    void placer_tuile(Jeu* j)
+    int tuile_jouable(Jeu* j)
+    int place_meeple(Jeu* j)
+    int check_road(Jeu* j)
+    int ordi_turn(Jeu* j)
+    int choix_tuile_placement(Jeu* jeu)
+    ListeTuiles* init_pioche(void)
+    ListeTuiles* init_plateau(void)
+    void jouer_tuile(Jeu* j)
+}
+
+class Meeple {
+    Joueur* j
+    int id_tuile
+    int zone_index
+}
+
+class Tuile {
+    int x 
+    int y
+    int size
+    int blason
+    int id
+    Meeple* m
+    int rotation
+    Tuile* create_tuile(int x, int y, int size, int blason, int id)
+    int tuiles_compatibles(Tuile* t1, Tuile* t2)
+    ZoneType zone_tuile(Tuile* t, int side)
+}
+
+class ListeTuiles{
+    Tuile* t
+    ListeTuiles* next
+    ListeTuiles* liste_vide(void)
+    int size(ListeTuiles* t)
+    int is_empty(ListeTuiles* t)
+    ListeTuiles* add_tuile(Tuile* t, ListeTuiles* l)
+    int tuile_jouable(Tuile* t, ListeTuiles* l)
+    int placement_tuile(Tuile* t, ListeTuiles* l) // Si true, la tuile est ajoutée à la liste sinon on renvoie false pour signifier que la tuile n'est pas plaçable à cet endroit
+    void destroy_liste(ListeTuiles* l)
+    void print_liste(ListeTuiles* l)
+}
+
+ListeTuiles "*"-- Tuile
+Tuile "1"-- Meeple
+Meeple --"8" Joueur
+Jeu "*"-- Joueur
+Jeu "2"-- ListeTuiles
+
+class Graphismes {
+    TTF_Font* font
+    SDL_Texture* dos_tuile
+    SDL_Texture* textures_tuiles[24]
+    Graphismes* init_graphismes(SDL_Renderer* r)
+    void free_graphismes(Graphismes* g)
+    void init_font(void)
+    void free_font(TTF_Font* font)
+    TTF_Font* load_font(const char* path, int font_size)
+    void display_tuiles(ListeTuiles* l, Graphismes* g, SDL_Renderer* r)
+    void display_pioche(Graphismes* g, SDL_Renderer* r)
+    SDL_Texture* load_image(const char* path, SDL_Renderer* r)
+    void apply_texture(SDL_Texture* t, int x, int y, SDL_Renderer* r)
+    void apply_text(SDL_Renderer* r, int x, int y, int w, int h, const char* text, TTF_Font* font)
+}
+
+class Controleur {
+    void handle_events(SDL_Event* e, Jeu* j)
+}
+
+@enduml

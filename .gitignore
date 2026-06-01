@@ -1,0 +1,7 @@
+*.o
+.vscode/
+build/
+test_main
+carcassonne
+html/
+latex/
